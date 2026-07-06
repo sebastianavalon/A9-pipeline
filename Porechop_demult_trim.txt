@@ -1,0 +1,10 @@
+# Przykład do wymogów projektu-w badaniach był procesowany jeden genom bakterii w technologii ONT na Flongle FlowCell, wiec ta część nie była wymagana
+
+mkdir wyniki_demux_trim
+
+# Porechop i porechop_ABI to półautomaty, które same odszukują zastosowane barkody (próbkowanie 1000 odczytów jeśli dobrze pamiętam), więc tutaj processing jest dość prosty/dla przyspieszenia więcej wątków
+
+porechop-abi -i surowe_odczyty.fastq.gz \
+             -b wyniki_demux_trim/ \
+             --threads 8 \
+             --discard_middle
